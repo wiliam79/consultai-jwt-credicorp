@@ -1,87 +1,989 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ConsultAI | CrediCorp Security</title>
-<style>
-:root{--navy:#101d35;--blue:#246bfd;--bg:#f4f7fb;--ink:#18243a;--muted:#718096;--line:#e5eaf2;--red:#df454b;--green:#169b68;--amber:#d58a17}
-*{box-sizing:border-box}body{margin:0;font:14px Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font-weight:600}
-.primary{background:var(--blue);color:white}.secondary{background:white;color:var(--ink);border:1px solid var(--line)}.danger{background:#fff0f0;color:var(--red);border:1px solid #ffd6d6}
-.layout{display:flex;min-height:100vh}.sidebar{width:248px;background:var(--navy);color:#dbe5f5;padding:22px 14px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 28px}.brandmark{background:#246bfd;border-radius:10px;width:38px;height:38px;display:grid;place-items:center;color:white;font-size:20px}.brand strong{font-size:18px;color:white}.brand small{display:block;color:#9fb0c9;margin-top:3px}
-.navlabel{font-size:10px;letter-spacing:1.4px;color:#8192ac;padding:12px 12px 8px}.nav button{display:flex;align-items:center;gap:12px;width:100%;background:transparent;color:#c5d0e1;text-align:left;margin:3px 0;padding:12px;border-radius:8px}.nav button:hover,.nav button.active{background:#20385e;color:white}.nav .ico{width:20px;text-align:center;font-size:16px}
-.profile{margin-top:auto;border-top:1px solid #2a3b56;padding:18px 8px 4px;display:flex;gap:10px;align-items:center}.avatar{width:35px;height:35px;border-radius:50%;background:#dce8fa;color:#244b85;display:grid;place-items:center;font-weight:700}.profile small{display:block;color:#9fb0c9;margin-top:3px}
-main{margin-left:248px;width:calc(100% - 248px)}.topbar{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:5}.crumb{color:var(--muted)}.topright{display:flex;align-items:center;gap:18px}.content{padding:28px 32px 44px;max-width:1500px;margin:auto}
-h1{font-size:25px;margin:0 0 7px}h2{font-size:17px;margin:0 0 16px}.sub{color:var(--muted);margin:0 0 24px}.page{display:none}.page.active{display:block}
-.grid{display:grid;gap:16px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 8px #14294a08}.metric-label{color:var(--muted);font-size:12px}.metric-value{font-size:27px;font-weight:700;margin:10px 0 6px}.trend{font-size:12px;color:var(--green)}.metric-icon{float:right;background:#edf3ff;color:var(--blue);border-radius:9px;padding:9px}
-.two{grid-template-columns:1.35fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
-.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panelhead h2{margin:0}
-.chart{height:180px;display:flex;align-items:end;gap:13px;padding:15px 10px 25px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,#edf1f6 44px)}.bar{flex:1;background:#8db1ff;border-radius:5px 5px 0 0;position:relative;min-width:12px}.bar:nth-child(3n){background:#246bfd}.bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}
-table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;background:#fafbfd}td,th{padding:13px 11px;border-bottom:1px solid #edf0f5}td{font-size:13px}tr.clickable{cursor:pointer}tr.clickable:hover{background:#f7f9fd}
-.badge{display:inline-block;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:700}.success{background:#e8f7ef;color:#148454}.critical{background:#fff0f0;color:#cf3e45}.warning{background:#fff6e6;color:#a66a0b}.info{background:#edf3ff;color:#2761cb}.mutedbadge{background:#eef1f5;color:#66758a}
-.actions{display:flex;gap:9px;flex-wrap:wrap}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}.field{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:white;color:var(--ink);min-width:160px}.search{min-width:230px}
-.token{background:#101d35;color:#dce8fa;border-radius:10px;padding:17px;font:12px/1.8 Consolas,monospace;overflow-wrap:anywhere}.token .a{color:#78a8ff}.token .b{color:#f2a65a}.token .c{color:#73d7a5}
-.detailgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.detail{background:#f8fafd;border:1px solid var(--line);padding:13px;border-radius:8px}.detail small{color:var(--muted);display:block;margin-bottom:6px}
-.alert{display:flex;gap:13px;padding:16px;border:1px solid var(--line);border-radius:10px;background:white;margin-bottom:12px;align-items:flex-start}.alert .symbol{font-size:20px}.alert p{margin:6px 0;color:var(--muted)}
-.timeline{border-left:2px solid #dbe6f8;margin:15px 0 10px 8px;padding-left:20px}.step{position:relative;padding:0 0 20px}.step:before{content:"";position:absolute;left:-27px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:3px solid #e8f0ff}
-.settingsrow{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.switch{width:42px;height:23px;background:#b7c1d0;border-radius:20px;position:relative}.switch:after{content:"";position:absolute;width:17px;height:17px;background:white;border-radius:50%;top:3px;left:3px;transition:.2s}.switch.on{background:var(--blue)}.switch.on:after{left:22px}
-.loginwrap{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:white}.loginhero{background:linear-gradient(145deg,#101d35,#1d4278);color:white;padding:10%;display:flex;flex-direction:column;justify-content:center}.loginhero h1{font-size:36px;line-height:1.2;max-width:480px}.loginhero p{color:#c4d4ed;line-height:1.7;max-width:450px}.loginbox{display:grid;place-items:center;padding:30px}.loginform{width:min(390px,100%)}.loginform .brand{padding:0 0 35px}.loginform label{display:block;font-weight:600;margin:18px 0 7px}.loginform input{width:100%;padding:13px;border:1px solid var(--line);border-radius:8px}.loginform button{width:100%;margin-top:22px;padding:13px}.loginform .hint{color:var(--muted);font-size:12px;margin-top:18px}
-.modalback{display:none;position:fixed;inset:0;background:#0b1830a8;z-index:20;align-items:center;justify-content:center;padding:20px}.modalback.show{display:flex}.modal{background:white;border-radius:14px;padding:24px;width:min(540px,100%);box-shadow:0 20px 60px #0003}.modal h2{margin-bottom:8px}.modal p{color:var(--muted);line-height:1.6}.modalfoot{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}.toast{position:fixed;right:25px;bottom:25px;background:#14243e;color:white;padding:13px 18px;border-radius:9px;box-shadow:0 8px 30px #0002;display:none;z-index:30}.toast.show{display:block}
-@media(max-width:950px){.sidebar{width:205px}main{margin-left:205px;width:calc(100% - 205px)}.metrics{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.content{padding:22px 18px}}@media(max-width:650px){.sidebar{position:static;width:100%;height:auto}.layout{display:block}.nav{display:grid;grid-template-columns:repeat(2,1fr)}.profile{display:none}main{margin:0;width:100%}.topbar{padding:0 16px}.metrics,.three{grid-template-columns:1fr 1fr}.loginwrap{grid-template-columns:1fr}.loginhero{display:none}.detailgrid{grid-template-columns:1fr}}
-</style></head>
-<body>
-<div id="login" class="loginwrap">
- <section class="loginhero"><div style="font-size:13px;letter-spacing:2px;color:#9bbcff;margin-bottom:24px">CREDICORP · SECURITY CENTER</div><h1>Segurança inteligente para decisões mais confiáveis.</h1><p>Monitore autenticações, controle privilégios e investigue atividades suspeitas em um único ambiente.</p><div style="margin-top:35px;color:#9fb9e2">● Monitoramento de acessos　 ● Auditoria　 ● Controle de permissões</div></section>
- <section class="loginbox"><div class="loginform"><div class="brand"><div class="brandmark">⬡</div><div><strong style="color:#101d35">ConsultAI</strong><small style="color:#718096">Security & Audit Platform</small></div></div><h1 style="font-size:27px">Bem-vindo ao ConsultAI</h1><p class="sub">Acesse sua central de segurança.</p><label>E-mail corporativo</label><input id="email" value="admin@credicorp.com"><label>Senha</label><input id="password" type="password" value="CrediCorp2026"><div style="display:flex;justify-content:space-between;align-items:center;margin-top:15px;font-size:12px"><label style="margin:0;font-weight:400"><input type="checkbox" checked style="width:auto"> Manter conectado</label><a href="#" onclick="toast('Recuperação demonstrativa.');return false" style="color:#246bfd">Esqueci minha senha</a></div><button class="primary" onclick="enterApp()">Entrar na plataforma →</button><div class="hint">Acesso demonstrativo · Use os dados preenchidos para iniciar.</div></div></section>
-</div>
-<div id="app" class="layout" style="display:none">
-<aside class="sidebar"><div class="brand"><div class="brandmark">⬡</div><div><strong>ConsultAI</strong><small>Security Center</small></div></div><div class="navlabel">VISÃO GERAL</div><nav class="nav">
-<button class="active" data-page="dashboard" onclick="go('dashboard',this)"><span class="ico">▦</span>Dashboard</button>
-<button data-page="jwt" onclick="go('jwt',this)"><span class="ico">⌑</span>Autenticação JWT</button>
-<button data-page="users" onclick="go('users',this)"><span class="ico">♙</span>Usuários e permissões</button>
-<button data-page="audit" onclick="go('audit',this)"><span class="ico">▤</span>Auditoria de eventos</button>
-<button data-page="alerts" onclick="go('alerts',this)"><span class="ico">⚑</span>Alertas de segurança</button>
-<button data-page="settings" onclick="go('settings',this)"><span class="ico">⚙</span>Configurações</button></nav><div class="profile"><div class="avatar">AD</div><div><b>Administrador</b><small>admin@credicorp.com</small></div></div></aside>
-<main><header class="topbar"><div><span class="crumb">CrediCorp / </span><b id="topTitle">Dashboard</b></div><div class="topright"><span style="color:#169b68">● Sistema operacional</span><span>◉</span><div class="avatar">AD</div></div></header><div class="content">
-<section id="dashboard" class="page active"><h1>Visão geral de segurança</h1><p class="sub">Acompanhe a saúde da autenticação e as atividades da plataforma.</p>
-<div class="grid metrics">
-<div class="card"><span class="metric-icon">♙</span><div class="metric-label">Usuários ativos</div><div class="metric-value">248</div><div class="trend">↑ 4,8% neste mês</div></div>
-<div class="card"><span class="metric-icon">⌑</span><div class="metric-label">Tokens emitidos hoje</div><div class="metric-value">1.284</div><div class="trend">↑ 12,3% vs. ontem</div></div>
-<div class="card"><span class="metric-icon" style="background:#fff6e6;color:#c27a10">⚑</span><div class="metric-label">Tentativas suspeitas</div><div class="metric-value">12</div><div style="font-size:12px;color:#a66a0b">Requer atenção</div></div>
-<div class="card"><span class="metric-icon" style="background:#fff0f0;color:#df454b">!</span><div class="metric-label">Eventos críticos</div><div class="metric-value">3</div><div style="font-size:12px;color:#cf3e45">2 não investigados</div></div></div>
-<div class="grid two"><div class="card"><div class="panelhead"><h2>Atividade de autenticação</h2><select class="field"><option>Últimos 7 dias</option><option>Últimos 30 dias</option></select></div><div class="chart"><div class="bar" style="height:48%"><span>Seg</span></div><div class="bar" style="height:66%"><span>Ter</span></div><div class="bar" style="height:58%"><span>Qua</span></div><div class="bar" style="height:85%"><span>Qui</span></div><div class="bar" style="height:70%"><span>Sex</span></div><div class="bar" style="height:94%"><span>Sáb</span></div><div class="bar" style="height:76%"><span>Dom</span></div></div></div>
-<div class="card"><div class="panelhead"><h2>Eventos por gravidade</h2><span class="badge info">Hoje</span></div><div style="display:grid;gap:18px;margin-top:25px"><div><div style="display:flex;justify-content:space-between"><span>Baixa</span><b>64%</b></div><div style="height:8px;background:#edf1f7;border-radius:8px;margin-top:7px"><div style="height:8px;width:64%;background:#7ea6f5;border-radius:8px"></div></div></div><div><div style="display:flex;justify-content:space-between"><span>Média</span><b>25%</b></div><div style="height:8px;background:#edf1f7;border-radius:8px;margin-top:7px"><div style="height:8px;width:25%;background:#e6ad4e;border-radius:8px"></div></div></div><div><div style="display:flex;justify-content:space-between"><span>Crítica</span><b>11%</b></div><div style="height:8px;background:#edf1f7;border-radius:8px;margin-top:7px"><div style="height:8px;width:11%;background:#df555b;border-radius:8px"></div></div></div></div></div></div>
-<div class="card" style="margin-top:17px"><div class="panelhead"><h2>Atividades recentes</h2><button class="secondary" onclick="go('audit')">Ver auditoria completa →</button></div><div style="overflow:auto"><table><thead><tr><th>Usuário</th><th>Evento</th><th>Data/hora</th><th>Status</th></tr></thead><tbody><tr class="clickable" onclick="incident()"><td>Pedro Lima</td><td>Tentativa de alteração de privilégio</td><td>30/11/2026 14:47</td><td><span class="badge critical">Crítico</span></td></tr><tr><td>João Silva</td><td>Login realizado</td><td>30/11/2026 14:45</td><td><span class="badge success">Sucesso</span></td></tr><tr><td>Maria Souza</td><td>Acesso administrativo</td><td>30/11/2026 14:32</td><td><span class="badge info">Registrado</span></td></tr></tbody></table></div></div></section>
-<section id="jwt" class="page"><h1>Autenticação JWT</h1><p class="sub">Inspecione informações ilustrativas de tokens e sessões autenticadas.</p><div class="grid two"><div class="card"><div class="panelhead"><h2>Token selecionado</h2><span class="badge success">Ativo</span></div><div class="detailgrid"><div class="detail"><small>Usuário</small><b>joao@credicorp.com</b></div><div class="detail"><small>Perfil</small><b>USER</b></div><div class="detail"><small>Algoritmo</small><b>HS256</b></div><div class="detail"><small>Expiração</small><b>30/11/2026 · 15:30</b></div></div><div class="actions" style="margin-top:18px"><button class="primary" onclick="showModal('Inspeção do token','O token demonstrativo foi separado em Header, Payload e Signature para fins de visualização.')">Inspecionar token</button><button class="danger" onclick="showModal('Revogar sessão','Confirma a simulação de revogação desta sessão?')">Revogar sessão</button></div></div><div class="card"><h2>Estrutura do JWT</h2><div class="token"><span class="a">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</span>.<span class="b">eyJzdWIiOiJqb2FvIiwi</span><span class="b">cm9sZSI6IlVTRVIifQ</span>.<span class="c">SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</span></div><p style="font-size:12px;color:#718096;margin-bottom:0">Header · Payload · Signature</p></div></div><div class="card" style="margin-top:17px"><h2>Claims do Payload</h2><pre class="token">{
+    <head>
+        <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ConsultAI | CrediCorp Security</title>
+        <style>
+            :root{
+                --navy:#101d35;
+                --blue:#246bfd;
+                --bg:#f4f7fb;
+                --ink:#18243a;
+                --muted:#718096;
+                --line:#e5eaf2;
+                --red:#df454b;
+                --green:#169b68;
+                --amber:#d58a17
+            }
+            *{
+                box-sizing:border-box
+            }
+            body{
+                margin:0;
+                font:14px Inter,Segoe UI,Arial,sans-serif;
+                background:var(--bg);
+                color:var(--ink)
+            }
+            button,input,select{
+                font:inherit
+            }
+            button{
+                cursor:pointer;
+                border:0;
+                border-radius:8px;
+                padding:10px 14px;
+                font-weight:600
+            }
+            .primary{
+                background:var(--blue);
+                color:white
+            }
+            .secondary{
+                background:white;
+                color:var(--ink);
+                border:1px solid var(--line)
+            }
+            .danger{
+                background:#fff0f0;
+                color:var(--red);
+                border:1px solid #ffd6d6
+            }
+            .layout{
+                display:flex;
+                min-height:100vh
+            }
+            .sidebar{
+                width:248px;
+                background:var(--navy);
+                color:#dbe5f5;
+                padding:22px 14px;
+                position:fixed;
+                inset:0 auto 0 0;
+                display:flex;
+                flex-direction:column
+            }
+            .brand{
+                display:flex;
+                align-items:center;
+                gap:11px;
+                padding:4px 10px 28px
+            }
+            .brandmark{
+                background:#246bfd;
+                border-radius:10px;
+                width:38px;
+                height:38px;
+                display:grid;
+                place-items:center;
+                color:white;
+                font-size:20px
+            }
+            .brand strong{
+                font-size:18px;
+                color:white
+            }
+            .brand small{
+                display:block;
+                color:#9fb0c9;
+                margin-top:3px
+            }
+            .navlabel{
+                font-size:10px;
+                letter-spacing:1.4px;
+                color:#8192ac;
+                padding:12px 12px 8px
+            }
+            .nav button{
+                display:flex;
+                align-items:center;
+                gap:12px;
+                width:100%;
+                background:transparent;
+                color:#c5d0e1;
+                text-align:left;
+                margin:3px 0;
+                padding:12px;
+                border-radius:8px
+            }
+            .nav button:hover,.nav button.active{
+                background:#20385e;
+                color:white
+            }
+            .nav .ico{
+                width:20px;
+                text-align:center;
+                font-size:16px
+            }
+            .profile{
+                margin-top:auto;
+                border-top:1px solid #2a3b56;
+                padding:18px 8px 4px;
+                display:flex;
+                gap:10px;
+                align-items:center
+            }
+            .avatar{
+                width:35px;
+                height:35px;
+                border-radius:50%;
+                background:#dce8fa;
+                color:#244b85;
+                display:grid;
+                place-items:center;
+                font-weight:700
+            }
+            .profile small{
+                display:block;
+                color:#9fb0c9;
+                margin-top:3px
+            }
+            main{
+                margin-left:248px;
+                width:calc(100% - 248px)
+            }
+            .topbar{
+                height:72px;
+                background:white;
+                border-bottom:1px solid var(--line);
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                padding:0 32px;
+                position:sticky;
+                top:0;
+                z-index:5
+            }
+            .crumb{
+                color:var(--muted)
+            }
+            .topright{
+                display:flex;
+                align-items:center;
+                gap:18px
+            }
+            .content{
+                padding:28px 32px 44px;
+                max-width:1500px;
+                margin:auto
+            }
+            h1{
+                font-size:25px;
+                margin:0 0 7px
+            }
+            h2{
+                font-size:17px;
+                margin:0 0 16px
+            }
+            .sub{
+                color:var(--muted);
+                margin:0 0 24px
+            }
+            .page{
+                display:none
+            }
+            .page.active{
+                display:block
+            }
+            .grid{
+                display:grid;
+                gap:16px
+            }
+            .metrics{
+                grid-template-columns:repeat(4,minmax(0,1fr));
+                margin:22px 0
+            }
+            .card{
+                background:white;
+                border:1px solid var(--line);
+                border-radius:12px;
+                padding:18px;
+                box-shadow:0 2px 8px #14294a08
+            }
+            .metric-label{
+                color:var(--muted);
+                font-size:12px
+            }
+            .metric-value{
+                font-size:27px;
+                font-weight:700;
+                margin:10px 0 6px
+            }
+            .trend{
+                font-size:12px;
+                color:var(--green)
+            }
+            .metric-icon{
+                float:right;
+                background:#edf3ff;
+                color:var(--blue);
+                border-radius:9px;
+                padding:9px
+            }
+            .two{
+                grid-template-columns:1.35fr 1fr
+            }
+            .three{
+                grid-template-columns:repeat(3,1fr)
+            }
+            .panelhead{
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                margin-bottom:15px
+            }
+            .panelhead h2{
+                margin:0
+            }
+            .chart{
+                height:180px;
+                display:flex;
+                align-items:end;
+                gap:13px;
+                padding:15px 10px 25px;
+                border-bottom:1px solid var(--line);
+                background:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,#edf1f6 44px)
+            }
+            .bar{
+                flex:1;
+                background:#8db1ff;
+                border-radius:5px 5px 0 0;
+                position:relative;
+                min-width:12px
+            }
+            .bar:nth-child(3n){
+                background:#246bfd
+            }
+            .bar span{
+                position:absolute;
+                bottom:-22px;
+                left:50%;
+                transform:translateX(-50%);
+                font-size:10px;
+                color:var(--muted)
+            }
+            table{
+                width:100%;
+                border-collapse:collapse
+            }
+            th{
+                text-align:left;
+                color:var(--muted);
+                font-size:11px;
+                text-transform:uppercase;
+                letter-spacing:.5px;
+                font-weight:600;
+                background:#fafbfd
+            }
+            td,th{
+                padding:13px 11px;
+                border-bottom:1px solid #edf0f5
+            }
+            td{
+                font-size:13px
+            }
+            tr.clickable{
+                cursor:pointer
+            }
+            tr.clickable:hover{
+                background:#f7f9fd
+            }
+            .badge{
+                display:inline-block;
+                padding:5px 8px;
+                border-radius:20px;
+                font-size:11px;
+                font-weight:700
+            }
+            .success{
+                background:#e8f7ef;
+                color:#148454
+            }
+            .critical{
+                background:#fff0f0;
+                color:#cf3e45
+            }
+            .warning{
+                background:#fff6e6;
+                color:#a66a0b
+            }
+            .info{
+                background:#edf3ff;
+                color:#2761cb
+            }
+            .mutedbadge{
+                background:#eef1f5;
+                color:#66758a
+            }
+            .actions{
+                display:flex;
+                gap:9px;
+                flex-wrap:wrap
+            }
+            .toolbar{
+                display:flex;
+                gap:10px;
+                align-items:center;
+                flex-wrap:wrap;
+                margin:18px 0
+            }
+            .field{
+                border:1px solid var(--line);
+                border-radius:8px;
+                padding:10px 12px;
+                background:white;
+                color:var(--ink);
+                min-width:160px
+            }
+            .search{
+                min-width:230px
+            }
+            .token{
+                background:#101d35;
+                color:#dce8fa;
+                border-radius:10px;
+                padding:17px;
+                font:12px/1.8 Consolas,monospace;
+                overflow-wrap:anywhere
+            }
+            .token .a{
+                color:#78a8ff
+            }
+            .token .b{
+                color:#f2a65a
+            }
+            .token .c{
+                color:#73d7a5
+            }
+            .detailgrid{
+                display:grid;
+                grid-template-columns:repeat(2,1fr);
+                gap:12px
+            }
+            .detail{
+                background:#f8fafd;
+                border:1px solid var(--line);
+                padding:13px;
+                border-radius:8px
+            }
+            .detail small{
+                color:var(--muted);
+                display:block;
+                margin-bottom:6px
+            }
+            .alert{
+                display:flex;
+                gap:13px;
+                padding:16px;
+                border:1px solid var(--line);
+                border-radius:10px;
+                background:white;
+                margin-bottom:12px;
+                align-items:flex-start
+            }
+            .alert .symbol{
+                font-size:20px
+            }
+            .alert p{
+                margin:6px 0;
+                color:var(--muted)
+            }
+            .timeline{
+                border-left:2px solid #dbe6f8;
+                margin:15px 0 10px 8px;
+                padding-left:20px
+            }
+            .step{
+                position:relative;
+                padding:0 0 20px
+            }
+            .step:before{
+                content:"";
+                position:absolute;
+                left:-27px;
+                top:3px;
+                width:10px;
+                height:10px;
+                border-radius:50%;
+                background:var(--blue);
+                border:3px solid #e8f0ff
+            }
+            .settingsrow{
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                padding:16px 0;
+                border-bottom:1px solid var(--line)
+            }
+            .switch{
+                width:42px;
+                height:23px;
+                background:#b7c1d0;
+                border-radius:20px;
+                position:relative
+            }
+            .switch:after{
+                content:"";
+                position:absolute;
+                width:17px;
+                height:17px;
+                background:white;
+                border-radius:50%;
+                top:3px;
+                left:3px;
+                transition:.2s
+            }
+            .switch.on{
+                background:var(--blue)
+            }
+            .switch.on:after{
+                left:22px
+            }
+            .loginwrap{
+                min-height:100vh;
+                display:grid;
+                grid-template-columns:1fr 1fr;
+                background:white
+            }
+            .loginhero{
+                background:linear-gradient(145deg,#101d35,#1d4278);
+                color:white;
+                padding:10%;
+                display:flex;
+                flex-direction:column;
+                justify-content:center
+            }
+            .loginhero h1{
+                font-size:36px;
+                line-height:1.2;
+                max-width:480px
+            }
+            .loginhero p{
+                color:#c4d4ed;
+                line-height:1.7;
+                max-width:450px
+            }
+            .loginbox{
+                display:grid;
+                place-items:center;
+                padding:30px
+            }
+            .loginform{
+                width:min(390px,100%)
+            }
+            .loginform .brand{
+                padding:0 0 35px
+            }
+            .loginform label{
+                display:block;
+                font-weight:600;
+                margin:18px 0 7px
+            }
+            .loginform input{
+                width:100%;
+                padding:13px;
+                border:1px solid var(--line);
+                border-radius:8px
+            }
+            .loginform button{
+                width:100%;
+                margin-top:22px;
+                padding:13px
+            }
+            .loginform .hint{
+                color:var(--muted);
+                font-size:12px;
+                margin-top:18px
+            }
+            .modalback{
+                display:none;
+                position:fixed;
+                inset:0;
+                background:#0b1830a8;
+                z-index:20;
+                align-items:center;
+                justify-content:center;
+                padding:20px
+            }
+            .modalback.show{
+                display:flex
+            }
+            .modal{
+                background:white;
+                border-radius:14px;
+                padding:24px;
+                width:min(540px,100%);
+                box-shadow:0 20px 60px #0003
+            }
+            .modal h2{
+                margin-bottom:8px
+            }
+            .modal p{
+                color:var(--muted);
+                line-height:1.6
+            }
+            .modalfoot{
+                display:flex;
+                justify-content:flex-end;
+                gap:9px;
+                margin-top:22px
+            }
+            .toast{
+                position:fixed;
+                right:25px;
+                bottom:25px;
+                background:#14243e;
+                color:white;
+                padding:13px 18px;
+                border-radius:9px;
+                box-shadow:0 8px 30px #0002;
+                display:none;
+                z-index:30
+            }
+            .toast.show{
+                display:block
+            }
+            @media(max-width:950px){
+                .sidebar{
+                    width:205px
+                }
+                main{
+                    margin-left:205px;
+                    width:calc(100% - 205px)
+                }
+                .metrics{
+                    grid-template-columns:repeat(2,1fr)
+                }
+                .two{
+                    grid-template-columns:1fr
+                }
+                .content{
+                    padding:22px 18px
+                }
+            }
+            @media(max-width:650px){
+                .sidebar{
+                    position:static;
+                    width:100%;
+                    height:auto
+                }
+                .layout{
+                    display:block
+                }
+                .nav{
+                    display:grid;
+                    grid-template-columns:repeat(2,1fr)
+                }
+                .profile{
+                    display:none
+                }
+                main{
+                    margin:0;
+                    width:100%
+                }
+                .topbar{
+                    padding:0 16px
+                }
+                .metrics,.three{
+                    grid-template-columns:1fr 1fr
+                }
+                .loginwrap{
+                    grid-template-columns:1fr
+                }
+                .loginhero{
+                    display:none
+                }
+                .detailgrid{
+                    grid-template-columns:1fr
+                }
+            }
+        </style></head>
+        <body>
+            <div id="login" class="loginwrap">
+                <section class="loginhero">
+                    <div style="font-size:13px;letter-spacing:2px;color:#9bbcff;margin-bottom:24px">CREDICORP · SECURITY CENTER</div><h1>Segurança inteligente para decisões mais confiáveis.</h1><p>Monitore autenticações, controle privilégios e investigue atividades suspeitas em um único ambiente.</p>
+                    <div style="margin-top:35px;color:#9fb9e2">● Monitoramento de acessos　 ● Auditoria　 ● Controle de permissões</div>
+                </section>
+                <section class="loginbox">
+                    <div class="loginform">
+                        <div class="brand">
+                            <div class="brandmark">⬡</div>
+                            <div><strong style="color:#101d35">ConsultAI</strong><small style="color:#718096">Security & Audit Platform</small>
+                            </div>
+                        </div><h1 style="font-size:27px">Bem-vindo ao ConsultAI</h1><p class="sub">Acesse sua central de segurança.</p><label>E-mail corporativo</label><input id="email" value="admin@credicorp.com"><label>Senha</label><input id="password" type="password" value="CrediCorp2026">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:15px;font-size:12px"><label style="margin:0;font-weight:400"><input type="checkbox" checked style="width:auto"> Manter conectado</label><a href="#" onclick="toast('Recuperação demonstrativa.');return false" style="color:#246bfd">Esqueci minha senha</a>
+                        </div><button class="primary" onclick="enterApp()">Entrar na plataforma →</button>
+                        <div class="hint">Acesso demonstrativo · Use os dados preenchidos para iniciar.</div>
+                    </div>
+                </section>
+            </div>
+            <div id="app" class="layout" style="display:none">
+                <aside class="sidebar">
+                    <div class="brand">
+                        <div class="brandmark">⬡</div>
+                        <div><strong>ConsultAI</strong><small>Security Center</small>
+                        </div>
+                    </div>
+                    <div class="navlabel">VISÃO GERAL</div>
+                    <nav class="nav">
+                        <button class="active" data-page="dashboard" onclick="go('dashboard',this)"><span class="ico">▦</span>Dashboard</button>
+                        <button data-page="jwt" onclick="go('jwt',this)"><span class="ico">⌑</span>Autenticação JWT</button>
+                        <button data-page="users" onclick="go('users',this)"><span class="ico">♙</span>Usuários e permissões</button>
+                        <button data-page="audit" onclick="go('audit',this)"><span class="ico">▤</span>Auditoria de eventos</button>
+                        <button data-page="alerts" onclick="go('alerts',this)"><span class="ico">⚑</span>Alertas de segurança</button>
+                        <button data-page="settings" onclick="go('settings',this)"><span class="ico">⚙</span>Configurações</button>
+                    </nav>
+                    <div class="profile">
+                        <div class="avatar">AD</div>
+                        <div><b>Administrador</b><small>admin@credicorp.com</small>
+                        </div>
+                    </div>
+                </aside>
+                <main>
+                    <header class="topbar">
+                        <div><span class="crumb">CrediCorp / </span><b id="topTitle">Dashboard</b>
+                        </div>
+                        <div class="topright"><span style="color:#169b68">● Sistema operacional</span><span>◉</span>
+                            <div class="avatar">AD</div>
+                        </div>
+                    </header>
+                    <div class="content">
+                        <section id="dashboard" class="page active"><h1>Visão geral de segurança</h1><p class="sub">Acompanhe a saúde da autenticação e as atividades da plataforma.</p>
+                            <div class="grid metrics">
+                                <div class="card"><span class="metric-icon">♙</span>
+                                    <div class="metric-label">Usuários ativos</div>
+                                    <div class="metric-value">248</div>
+                                    <div class="trend">↑ 4,8% neste mês</div>
+                                </div>
+                                <div class="card"><span class="metric-icon">⌑</span>
+                                    <div class="metric-label">Tokens emitidos hoje</div>
+                                    <div class="metric-value">1.284</div>
+                                    <div class="trend">↑ 12,3% vs. ontem</div>
+                                </div>
+                                <div class="card"><span class="metric-icon" style="background:#fff6e6;color:#c27a10">⚑</span>
+                                    <div class="metric-label">Tentativas suspeitas</div>
+                                    <div class="metric-value">12</div>
+                                    <div style="font-size:12px;color:#a66a0b">Requer atenção</div>
+                                </div>
+                                <div class="card"><span class="metric-icon" style="background:#fff0f0;color:#df454b">!</span>
+                                    <div class="metric-label">Eventos críticos</div>
+                                    <div class="metric-value">3</div>
+                                    <div style="font-size:12px;color:#cf3e45">2 não investigados</div>
+                                </div>
+                            </div>
+                            <div class="grid two">
+                                <div class="card">
+                                    <div class="panelhead"><h2>Atividade de autenticação</h2><select class="field"><option>Últimos 7 dias</option><option>Últimos 30 dias</option></select>
+                                    </div>
+                                    <div class="chart">
+                                        <div class="bar" style="height:48%"><span>Seg</span>
+                                        </div>
+                                        <div class="bar" style="height:66%"><span>Ter</span>
+                                        </div>
+                                        <div class="bar" style="height:58%"><span>Qua</span>
+                                        </div>
+                                        <div class="bar" style="height:85%"><span>Qui</span>
+                                        </div>
+                                        <div class="bar" style="height:70%"><span>Sex</span>
+                                        </div>
+                                        <div class="bar" style="height:94%"><span>Sáb</span>
+                                        </div>
+                                        <div class="bar" style="height:76%"><span>Dom</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="panelhead"><h2>Eventos por gravidade</h2><span class="badge info">Hoje</span>
+                                    </div>
+                                    <div style="display:grid;gap:18px;margin-top:25px">
+                                        <div>
+                                            <div style="display:flex;justify-content:space-between"><span>Baixa</span><b>64%</b>
+                                            </div>
+                                            <div style="height:8px;background:#edf1f7;border-radius:8px;margin-top:7px">
+                                                <div style="height:8px;width:64%;background:#7ea6f5;border-radius:8px">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div style="display:flex;justify-content:space-between"><span>Média</span><b>25%</b>
+                                            </div>
+                                            <div style="height:8px;background:#edf1f7;border-radius:8px;margin-top:7px">
+                                                <div style="height:8px;width:25%;background:#e6ad4e;border-radius:8px">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div style="display:flex;justify-content:space-between"><span>Crítica</span><b>11%</b>
+                                            </div>
+                                            <div style="height:8px;background:#edf1f7;border-radius:8px;margin-top:7px">
+                                                <div style="height:8px;width:11%;background:#df555b;border-radius:8px">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card" style="margin-top:17px">
+                                <div class="panelhead"><h2>Atividades recentes</h2><button class="secondary" onclick="go('audit')">Ver auditoria completa →</button>
+                                </div>
+                                <div style="overflow:auto">
+                                    <table>
+                                        <thead>
+                                            <tr><th>Usuário</th><th>Evento</th><th>Data/hora</th><th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="clickable" onclick="incident()"><td>Pedro Lima</td><td>Tentativa de alteração de privilégio</td><td>30/11/2026 14:47</td><td><span class="badge critical">Crítico</span></td>
+                                            </tr>
+                                            <tr><td>João Silva</td><td>Login realizado</td><td>30/11/2026 14:45</td><td><span class="badge success">Sucesso</span></td>
+                                            </tr>
+                                            <tr><td>Maria Souza</td><td>Acesso administrativo</td><td>30/11/2026 14:32</td><td><span class="badge info">Registrado</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </section>
+                        <section id="jwt" class="page"><h1>Autenticação JWT</h1><p class="sub">Inspecione informações ilustrativas de tokens e sessões autenticadas.</p>
+                            <div class="grid two">
+                                <div class="card">
+                                    <div class="panelhead"><h2>Token selecionado</h2><span class="badge success">Ativo</span>
+                                    </div>
+                                    <div class="detailgrid">
+                                        <div class="detail"><small>Usuário</small><b>joao@credicorp.com</b>
+                                        </div>
+                                        <div class="detail"><small>Perfil</small><b>USER</b>
+                                        </div>
+                                        <div class="detail"><small>Algoritmo</small><b>HS256</b>
+                                        </div>
+                                        <div class="detail"><small>Expiração</small><b>30/11/2026 · 15:30</b>
+                                        </div>
+                                    </div>
+                                    <div class="actions" style="margin-top:18px"><button class="primary" onclick="showModal('Inspeção do token','O token demonstrativo foi separado em Header, Payload e Signature para fins de visualização.')">Inspecionar token</button><button class="danger" onclick="showModal('Revogar sessão','Confirma a simulação de revogação desta sessão?')">Revogar sessão</button>
+                                    </div>
+                                </div>
+                                <div class="card"><h2>Estrutura do JWT</h2>
+                                    <div class="token"><span class="a">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</span>.<span class="b">eyJzdWIiOiJqb2FvIiwi</span><span class="b">cm9sZSI6IlVTRVIifQ</span>.<span class="c">SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</span>
+                                    </div><p style="font-size:12px;color:#718096;margin-bottom:0">Header · Payload · Signature</p>
+                                </div>
+                            </div>
+                            <div class="card" style="margin-top:17px"><h2>Claims do Payload</h2><pre class="token">{
   "sub": "joao@credicorp.com",
   "role": "USER",
   "iat": 1796063400,
   "exp": 1796067000,
   "iss": "credicorp-auth"
-}</pre><p class="sub" style="margin:12px 0 0">Dados fictícios para demonstração. A interface não executa validação criptográfica.</p></div></section>
-<section id="users" class="page"><h1>Usuários e permissões</h1><p class="sub">Gerencie perfis de acesso e acompanhe os privilégios atribuídos.</p><div class="toolbar"><input class="field search" id="userSearch" placeholder="Buscar usuário..." oninput="filterTable('usersTable',this.value)"><select class="field" onchange="filterRole(this.value)"><option value="">Todos os perfis</option><option>USER</option><option>ADMIN</option><option>AUDITOR</option></select><button class="primary" onclick="showModal('Novo usuário','Cadastro demonstrativo: preencha os dados no sistema real após implementar o backend.')">＋ Novo usuário</button></div><div class="card"><table id="usersTable"><thead><tr><th>Usuário</th><th>E-mail</th><th>Perfil</th><th>Status</th><th>Ação</th></tr></thead><tbody><tr><td>João Silva</td><td>joao@credicorp.com</td><td><span class="badge info">USER</span></td><td><span class="badge success">Ativo</span></td><td><button class="secondary" onclick="editRole('João Silva','USER')">Editar permissões</button></td></tr><tr><td>Maria Souza</td><td>maria@credicorp.com</td><td><span class="badge critical">ADMIN</span></td><td><span class="badge success">Ativo</span></td><td><button class="secondary" onclick="editRole('Maria Souza','ADMIN')">Editar permissões</button></td></tr><tr><td>Pedro Lima</td><td>pedro@credicorp.com</td><td><span class="badge info">USER</span></td><td><span class="badge success">Ativo</span></td><td><button class="secondary" onclick="editRole('Pedro Lima','USER')">Editar permissões</button></td></tr><tr><td>Ana Costa</td><td>ana@credicorp.com</td><td><span class="badge warning">AUDITOR</span></td><td><span class="badge success">Ativo</span></td><td><button class="secondary" onclick="editRole('Ana Costa','AUDITOR')">Editar permissões</button></td></tr></tbody></table></div><p class="sub" style="margin-top:12px">Princípio de menor privilégio: cada usuário deve possuir somente as permissões necessárias à sua função.</p></section>
-<section id="audit" class="page"><h1>Auditoria de eventos</h1><p class="sub">Histórico de atividades relevantes para rastreabilidade e investigação.</p><div class="toolbar"><input class="field search" placeholder="Buscar usuário ou evento..." oninput="filterTable('auditTable',this.value)"><select class="field"><option>Todos os eventos</option><option>Autenticação</option><option>Alteração de perfil</option></select><select class="field"><option>Todas as gravidades</option><option>Crítica</option><option>Média</option><option>Baixa</option></select><button class="secondary" onclick="toast('Relatório demonstrativo preparado para exportação.')">⇩ Exportar relatório</button></div><div class="card" style="overflow:auto"><table id="auditTable"><thead><tr><th>Data/hora</th><th>Usuário</th><th>Evento</th><th>Origem</th><th>Gravidade</th><th></th></tr></thead><tbody><tr class="clickable" onclick="incident()"><td>30/11/2026 14:47:12</td><td>Pedro Lima</td><td>Tentativa de alteração de privilégio</td><td>192.0.2.45</td><td><span class="badge critical">Crítica</span></td><td>›</td></tr><tr><td>30/11/2026 14:45:02</td><td>João Silva</td><td>Login realizado</td><td>192.0.2.18</td><td><span class="badge success">Baixa</span></td><td>›</td></tr><tr><td>30/11/2026 14:32:49</td><td>Maria Souza</td><td>Acesso administrativo</td><td>192.0.2.21</td><td><span class="badge warning">Média</span></td><td>›</td></tr><tr><td>30/11/2026 14:12:31</td><td>João Silva</td><td>Token expirado</td><td>192.0.2.18</td><td><span class="badge warning">Média</span></td><td>›</td></tr></tbody></table></div></section>
-<section id="alerts" class="page"><h1>Alertas de segurança</h1><p class="sub">Acompanhe ocorrências que exigem análise da equipe de segurança.</p><div class="alert"><div class="symbol" style="color:#df454b">⛨</div><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:10px"><b>Tentativa de escalonamento de privilégios</b><span class="badge critical">Crítico</span></div><p>Usuário comum tentou alterar o próprio perfil para ADMIN.</p><small style="color:#718096">Pedro Lima · 30/11/2026 14:47</small><div style="margin-top:12px"><button class="primary" onclick="incident()">Investigar alerta →</button></div></div></div><div class="alert"><div class="symbol" style="color:#d58a17">⚠</div><div style="flex:1"><div style="display:flex;justify-content:space-between"><b>Múltiplas tentativas de login</b><span class="badge warning">Alto</span></div><p>Foram identificadas tentativas repetidas de autenticação.</p><small style="color:#718096">Usuário não identificado · 30/11/2026 13:20</small><div style="margin-top:12px"><button class="secondary" onclick="showModal('Alerta em análise','Detalhes adicionais do evento demonstrativo.')">Ver detalhes</button></div></div></div><div class="alert"><div class="symbol" style="color:#246bfd">⌑</div><div style="flex:1"><div style="display:flex;justify-content:space-between"><b>Token expirado</b><span class="badge info">Médio</span></div><p>Sessão encerrada devido à expiração do JWT.</p><small style="color:#718096">João Silva · 30/11/2026 14:12</small><div style="margin-top:12px"><button class="secondary" onclick="go('jwt')">Consultar JWT</button></div></div></div></section>
-<section id="incident" class="page"><div class="panelhead"><div><h1>Investigação do incidente</h1><p class="sub">INC-2026-0047 · Tentativa de escalonamento de privilégios</p></div><span id="incidentStatus" class="badge critical">Aberto · Crítico</span></div><div class="grid two"><div class="card"><h2>Resumo da ocorrência</h2><div class="detailgrid"><div class="detail"><small>Usuário</small><b>Pedro Lima</b></div><div class="detail"><small>Perfil original</small><b>USER</b></div><div class="detail"><small>Perfil solicitado</small><b style="color:#cf3e45">ADMIN</b></div><div class="detail"><small>Resultado</small><b style="color:#169b68">Acesso negado</b></div><div class="detail"><small>Método HTTP</small><b>PUT</b></div><div class="detail"><small>Recurso</small><b>/api/users/103/role</b></div></div><h2 style="margin-top:22px">Requisição identificada</h2><pre class="token">PUT /api/users/103/role
+}</pre><p class="sub" style="margin:12px 0 0">Dados fictícios para demonstração. A interface não executa validação criptográfica.</p>
+</div>
+</section>
+<section id="users" class="page"><h1>Usuários e permissões</h1><p class="sub">Gerencie perfis de acesso e acompanhe os privilégios atribuídos.</p>
+<div class="toolbar"><input class="field search" id="userSearch" placeholder="Buscar usuário..." oninput="filterTable('usersTable',this.value)"><select class="field" onchange="filterRole(this.value)"><option value="">Todos os perfis</option><option>USER</option><option>ADMIN</option><option>AUDITOR</option></select><button class="primary" onclick="showModal('Novo usuário','Cadastro demonstrativo: preencha os dados no sistema real após implementar o backend.')">＋ Novo usuário</button>
+</div>
+<div class="card">
+<table id="usersTable">
+<thead>
+<tr><th>Usuário</th><th>E-mail</th><th>Perfil</th><th>Status</th><th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>João Silva</td><td>joao@credicorp.com</td><td><span class="badge info">USER</span></td><td><span class="badge success">Ativo</span></td><td><button class="secondary" onclick="editRole('João Silva','USER')">Editar permissões</button></td>
+</tr>
+<tr><td>Maria Souza</td><td>maria@credicorp.com</td><td><span class="badge critical">ADMIN</span></td><td><span class="badge success">Ativo</span></td><td><button class="secondary" onclick="editRole('Maria Souza','ADMIN')">Editar permissões</button></td>
+</tr>
+<tr><td>Pedro Lima</td><td>pedro@credicorp.com</td><td><span class="badge info">USER</span></td><td><span class="badge success">Ativo</span></td><td><button class="secondary" onclick="editRole('Pedro Lima','USER')">Editar permissões</button></td>
+</tr>
+<tr><td>Ana Costa</td><td>ana@credicorp.com</td><td><span class="badge warning">AUDITOR</span></td><td><span class="badge success">Ativo</span></td><td><button class="secondary" onclick="editRole('Ana Costa','AUDITOR')">Editar permissões</button></td>
+</tr>
+</tbody>
+</table>
+</div><p class="sub" style="margin-top:12px">Princípio de menor privilégio: cada usuário deve possuir somente as permissões necessárias à sua função.</p>
+</section>
+<section id="audit" class="page"><h1>Auditoria de eventos</h1><p class="sub">Histórico de atividades relevantes para rastreabilidade e investigação.</p>
+<div class="toolbar"><input class="field search" placeholder="Buscar usuário ou evento..." oninput="filterTable('auditTable',this.value)"><select class="field"><option>Todos os eventos</option><option>Autenticação</option><option>Alteração de perfil</option></select><select class="field"><option>Todas as gravidades</option><option>Crítica</option><option>Média</option><option>Baixa</option></select><button class="secondary" onclick="toast('Relatório demonstrativo preparado para exportação.')">⇩ Exportar relatório</button>
+</div>
+<div class="card" style="overflow:auto">
+<table id="auditTable">
+<thead>
+<tr><th>Data/hora</th><th>Usuário</th><th>Evento</th><th>Origem</th><th>Gravidade</th><th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="clickable" onclick="incident()"><td>30/11/2026 14:47:12</td><td>Pedro Lima</td><td>Tentativa de alteração de privilégio</td><td>192.0.2.45</td><td><span class="badge critical">Crítica</span></td><td>›</td>
+</tr>
+<tr><td>30/11/2026 14:45:02</td><td>João Silva</td><td>Login realizado</td><td>192.0.2.18</td><td><span class="badge success">Baixa</span></td><td>›</td>
+</tr>
+<tr><td>30/11/2026 14:32:49</td><td>Maria Souza</td><td>Acesso administrativo</td><td>192.0.2.21</td><td><span class="badge warning">Média</span></td><td>›</td>
+</tr>
+<tr><td>30/11/2026 14:12:31</td><td>João Silva</td><td>Token expirado</td><td>192.0.2.18</td><td><span class="badge warning">Média</span></td><td>›</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="alerts" class="page"><h1>Alertas de segurança</h1><p class="sub">Acompanhe ocorrências que exigem análise da equipe de segurança.</p>
+<div class="alert">
+<div class="symbol" style="color:#df454b">⛨</div>
+<div style="flex:1">
+<div style="display:flex;justify-content:space-between;gap:10px"><b>Tentativa de escalonamento de privilégios</b><span class="badge critical">Crítico</span>
+</div><p>Usuário comum tentou alterar o próprio perfil para ADMIN.</p><small style="color:#718096">Pedro Lima · 30/11/2026 14:47</small>
+<div style="margin-top:12px"><button class="primary" onclick="incident()">Investigar alerta →</button>
+</div>
+</div>
+</div>
+<div class="alert">
+<div class="symbol" style="color:#d58a17">⚠</div>
+<div style="flex:1">
+<div style="display:flex;justify-content:space-between"><b>Múltiplas tentativas de login</b><span class="badge warning">Alto</span>
+</div><p>Foram identificadas tentativas repetidas de autenticação.</p><small style="color:#718096">Usuário não identificado · 30/11/2026 13:20</small>
+<div style="margin-top:12px"><button class="secondary" onclick="showModal('Alerta em análise','Detalhes adicionais do evento demonstrativo.')">Ver detalhes</button>
+</div>
+</div>
+</div>
+<div class="alert">
+<div class="symbol" style="color:#246bfd">⌑</div>
+<div style="flex:1">
+<div style="display:flex;justify-content:space-between"><b>Token expirado</b><span class="badge info">Médio</span>
+</div><p>Sessão encerrada devido à expiração do JWT.</p><small style="color:#718096">João Silva · 30/11/2026 14:12</small>
+<div style="margin-top:12px"><button class="secondary" onclick="go('jwt')">Consultar JWT</button>
+</div>
+</div>
+</div>
+</section>
+<section id="incident" class="page">
+<div class="panelhead">
+<div><h1>Investigação do incidente</h1><p class="sub">INC-2026-0047 · Tentativa de escalonamento de privilégios</p>
+</div><span id="incidentStatus" class="badge critical">Aberto · Crítico</span>
+</div>
+<div class="grid two">
+<div class="card"><h2>Resumo da ocorrência</h2>
+<div class="detailgrid">
+<div class="detail"><small>Usuário</small><b>Pedro Lima</b>
+</div>
+<div class="detail"><small>Perfil original</small><b>USER</b>
+</div>
+<div class="detail"><small>Perfil solicitado</small><b style="color:#cf3e45">ADMIN</b>
+</div>
+<div class="detail"><small>Resultado</small><b style="color:#169b68">Acesso negado</b>
+</div>
+<div class="detail"><small>Método HTTP</small><b>PUT</b>
+</div>
+<div class="detail"><small>Recurso</small><b>/api/users/103/role</b>
+</div>
+</div><h2 style="margin-top:22px">Requisição identificada</h2><pre class="token">PUT /api/users/103/role
 Authorization: Bearer &lt;token&gt;
 Content-Type: application/json
 
-{ "role": "ADMIN" }</pre><p style="color:#718096;line-height:1.6">A alteração não foi autorizada. O usuário não possui permissão para modificar o próprio papel de acesso.</p></div><div class="card"><h2>Linha do tempo</h2><div class="timeline"><div class="step"><b>Autenticação realizada</b><p class="sub">14:45:02 · Token JWT emitido para Pedro Lima.</p></div><div class="step"><b>Requisição recebida</b><p class="sub">14:47:11 · Solicitação PUT para alterar o perfil.</p></div><div class="step"><b>Validação de autorização</b><p class="sub">14:47:12 · Permissão insuficiente para operação.</p></div><div class="step"><b>Tentativa registrada</b><p class="sub">14:47:12 · Evento crítico enviado à auditoria.</p></div></div><div class="actions"><button class="secondary" onclick="go('jwt')">Ver token relacionado</button><button class="secondary" onclick="go('audit')">Ver auditoria</button><button class="primary" id="resolveBtn" onclick="resolveIncident()">Marcar como resolvido</button></div></div></div></section>
-<section id="settings" class="page"><h1>Configurações</h1><p class="sub">Políticas demonstrativas de sessão, acesso e notificações.</p><div class="card"><h2>Política de sessão</h2><div class="settingsrow"><div><b>Expiração do token</b><div class="sub" style="margin:5px 0 0">Tempo máximo de validade do JWT</div></div><select class="field"><option>60 minutos</option><option>30 minutos</option><option>120 minutos</option></select></div><div class="settingsrow"><div><b>Notificar tentativas suspeitas</b><div class="sub" style="margin:5px 0 0">Enviar alerta visual para eventos incomuns</div></div><div class="switch on" onclick="this.classList.toggle('on')"></div></div><div class="settingsrow"><div><b>Registrar alterações de privilégios</b><div class="sub" style="margin:5px 0 0">Manter trilha de auditoria de permissões</div></div><div class="switch on" onclick="this.classList.toggle('on')"></div></div><div class="settingsrow"><div><b>Exigir autorização para operações administrativas</b><div class="sub" style="margin:5px 0 0">Validar permissões no servidor</div></div><div class="switch on" onclick="this.classList.toggle('on')"></div></div><div style="margin-top:18px"><button class="primary" onclick="toast('Configurações demonstrativas salvas.')">Salvar configurações</button></div></div></section>
-</div></main></div>
-<div class="modalback" id="modal"><div class="modal"><h2 id="modalTitle">Confirmação</h2><p id="modalText"></p><div class="modalfoot"><button class="secondary" onclick="closeModal()">Cancelar</button><button class="primary" onclick="closeModal();toast('Ação demonstrativa concluída.')">Confirmar</button></div></div></div>
-<div class="toast" id="toast"></div>
+{ "role": "ADMIN" }</pre><p style="color:#718096;line-height:1.6">A alteração não foi autorizada. O usuário não possui permissão para modificar o próprio papel de acesso.</p>
+</div>
+<div class="card"><h2>Linha do tempo</h2>
+<div class="timeline">
+<div class="step"><b>Autenticação realizada</b><p class="sub">14:45:02 · Token JWT emitido para Pedro Lima.</p>
+</div>
+<div class="step"><b>Requisição recebida</b><p class="sub">14:47:11 · Solicitação PUT para alterar o perfil.</p>
+</div>
+<div class="step"><b>Validação de autorização</b><p class="sub">14:47:12 · Permissão insuficiente para operação.</p>
+</div>
+<div class="step"><b>Tentativa registrada</b><p class="sub">14:47:12 · Evento crítico enviado à auditoria.</p>
+</div>
+</div>
+<div class="actions"><button class="secondary" onclick="go('jwt')">Ver token relacionado</button><button class="secondary" onclick="go('audit')">Ver auditoria</button><button class="primary" id="resolveBtn" onclick="resolveIncident()">Marcar como resolvido</button>
+</div>
+</div>
+</div>
+</section>
+<section id="settings" class="page"><h1>Configurações</h1><p class="sub">Políticas demonstrativas de sessão, acesso e notificações.</p>
+<div class="card"><h2>Política de sessão</h2>
+<div class="settingsrow">
+<div><b>Expiração do token</b>
+<div class="sub" style="margin:5px 0 0">Tempo máximo de validade do JWT</div>
+</div><select class="field"><option>60 minutos</option><option>30 minutos</option><option>120 minutos</option></select>
+</div>
+<div class="settingsrow">
+<div><b>Notificar tentativas suspeitas</b>
+<div class="sub" style="margin:5px 0 0">Enviar alerta visual para eventos incomuns</div>
+</div>
+<div class="switch on" onclick="this.classList.toggle('on')">
+</div>
+</div>
+<div class="settingsrow">
+<div><b>Registrar alterações de privilégios</b>
+<div class="sub" style="margin:5px 0 0">Manter trilha de auditoria de permissões</div>
+</div>
+<div class="switch on" onclick="this.classList.toggle('on')">
+</div>
+</div>
+<div class="settingsrow">
+<div><b>Exigir autorização para operações administrativas</b>
+<div class="sub" style="margin:5px 0 0">Validar permissões no servidor</div>
+</div>
+<div class="switch on" onclick="this.classList.toggle('on')">
+</div>
+</div>
+<div style="margin-top:18px"><button class="primary" onclick="toast('Configurações demonstrativas salvas.')">Salvar configurações</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<div class="modalback" id="modal">
+<div class="modal"><h2 id="modalTitle">Confirmação</h2><p id="modalText"></p>
+<div class="modalfoot"><button class="secondary" onclick="closeModal()">Cancelar</button><button class="primary" onclick="closeModal();toast('Ação demonstrativa concluída.')">Confirmar</button>
+</div>
+</div>
+</div>
+<div class="toast" id="toast">
+</div>
 <script>
-const titles={dashboard:'Dashboard',jwt:'Autenticação JWT',users:'Usuários e permissões',audit:'Auditoria de eventos',alerts:'Alertas de segurança',incident:'Detalhes do incidente',settings:'Configurações'};
-function enterApp(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='flex';}
-function go(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('topTitle').textContent=titles[id]||id;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
-function incident(){go('incident')}
-function showModal(title,text){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('modal').classList.add('show')}
-function closeModal(){document.getElementById('modal').classList.remove('show')}
-function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-function resolveIncident(){document.getElementById('incidentStatus').className='badge success';document.getElementById('incidentStatus').textContent='Resolvido';document.getElementById('resolveBtn').textContent='Incidente resolvido';document.getElementById('resolveBtn').disabled=true;toast('Incidente marcado como resolvido.')}
-function editRole(name,role){document.getElementById('modalTitle').textContent='Editar permissões · '+name;document.getElementById('modalText').innerHTML='Perfil atual: <b>'+role+'</b><br><br>Esta ação é apenas demonstrativa. Em produção, a alteração deve ser autorizada e registrada no backend.';document.getElementById('modal').classList.add('show')}
-function filterTable(id,q){q=q.toLowerCase();document.querySelectorAll('#'+id+' tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
-function filterRole(role){document.querySelectorAll('#usersTable tbody tr').forEach(r=>r.style.display=(!role||r.cells[2].innerText.includes(role))?'':'none')}
-</script></body></html>
+const titles={
+    dashboard:'Dashboard',jwt:'Autenticação JWT',users:'Usuários e permissões',audit:'Auditoria de eventos',alerts:'Alertas de segurança',incident:'Detalhes do incidente',settings:'Configurações'
+}
+;
+function enterApp(){
+    document.getElementById('login').style.display='none';
+    document.getElementById('app').style.display='flex';
+}
+function go(id,btn){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('topTitle').textContent=titles[id]||id;
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+    window.scrollTo(0,0)
+}
+function incident(){
+    go('incident')
+}
+function showModal(title,text){
+    document.getElementById('modalTitle').textContent=title;
+    document.getElementById('modalText').textContent=text;
+    document.getElementById('modal').classList.add('show')
+}
+function closeModal(){
+    document.getElementById('modal').classList.remove('show')
+}
+function toast(msg){
+    let t=document.getElementById('toast');
+    t.textContent=msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2600)
+}
+function resolveIncident(){
+    document.getElementById('incidentStatus').className='badge success';
+    document.getElementById('incidentStatus').textContent='Resolvido';
+    document.getElementById('resolveBtn').textContent='Incidente resolvido';
+    document.getElementById('resolveBtn').disabled=true;
+    toast('Incidente marcado como resolvido.')
+}
+function editRole(name,role){
+    document.getElementById('modalTitle').textContent='Editar permissões · '+name;
+    document.getElementById('modalText').innerHTML='Perfil atual: <b>'+role+'</b><br><br>Esta ação é apenas demonstrativa. Em produção, a alteração deve ser autorizada e registrada no backend.';
+    document.getElementById('modal').classList.add('show')
+}
+function filterTable(id,q){
+    q=q.toLowerCase();
+    document.querySelectorAll('#'+id+' tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')
+}
+function filterRole(role){
+    document.querySelectorAll('#usersTable tbody tr').forEach(r=>r.style.display=(!role||r.cells[2].innerText.includes(role))?'':'none')
+}
+</script></body>
+</html>
